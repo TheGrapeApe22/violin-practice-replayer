@@ -105,7 +105,8 @@ class VideoRecorder:
             return [(directory / Path(name).name, float(end) - float(start))
                     for name, start, end in csv.reader(stream)]
 
-    def save(self, seconds=None, output=Path("out.mp4")):
+    def save(self, seconds=None, output=None):
+        output = Path(output) if output is not None else Path(__file__).resolve().parent / "out.mp4"
         if seconds is None:
             seconds = self.max_seconds
         if not 1 <= seconds <= self.max_seconds:

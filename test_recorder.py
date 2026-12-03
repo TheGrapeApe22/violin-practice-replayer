@@ -8,7 +8,7 @@ import threading
 import unittest
 from unittest.mock import Mock, call, patch
 
-from recorder import AudioBuffer, BYTES_PER_SECOND, MAX_SECONDS, Recorder, main
+from recorder import AudioBuffer, BYTES_PER_SECOND, MAX_SECONDS, SCRIPT_DIR, Recorder, main
 from video_recorder import VideoRecorder
 
 
@@ -189,7 +189,7 @@ class RecorderTests(unittest.TestCase):
             video.on.assert_called_once()
             self.assertEqual(recorder.buffer.size, 0)
             recorder.save(20)
-            video.save.assert_called_once_with(20, Path("out.mp4"))
+            video.save.assert_called_once_with(20, SCRIPT_DIR / "out.mp4")
             with patch.object(recorder, "on", return_value="Recording.") as audio_on:
                 recorder.set_mode("audio")
                 video.off.assert_called_once()
@@ -210,9 +210,9 @@ class RecorderTests(unittest.TestCase):
         ) as player:
             player.return_value = FakePlayer()
             self.assertIn("Saved video.", recorder.play(10))
-            recorder.video.save.assert_called_once_with(10, Path("out.mp4"))
+            recorder.video.save.assert_called_once_with(10, SCRIPT_DIR / "out.mp4")
             recorder.video.on.assert_not_called()
-            self.assertEqual(player.call_args.args[0][-1], str(Path("out.mp4").resolve()))
+            self.assertEqual(player.call_args.args[0][-1], str(SCRIPT_DIR / "out.mp4"))
             recorder.cleanup()
 
     def test_play_resumes_only_after_vlc_exits(self):
@@ -259,7 +259,7 @@ class RecorderTests(unittest.TestCase):
             self.assertTrue(old.terminated)
             self.assertIs(recorder.player, new)
             self.assertEqual(recorder.buffer.tail(20), original)
-            self.assertEqual(save.call_args_list, [call(10, Path("out.mp3")), call(20, Path("out.mp3"))])
+            self.assertEqual(save.call_args_list, [call(10, SCRIPT_DIR / "out.mp3"), call(20, SCRIPT_DIR / "out.mp3")])
             resume.assert_not_called()
             new.closed.set()
             self.assertTrue(notified.wait(2))

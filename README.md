@@ -1,6 +1,6 @@
 # Microphone and webcam recorder
 
-Run `python3 recorder.py` from this directory. Requires Python 3.8+, Linux with
+Run `python3 /path/to/recorder.py` from any directory. Requires Python 3.8+, Linux with
 a running PipeWire audio server, `pw-record`, and FFmpeg with `libmp3lame`.
 There are no Python packages to install. Recording starts automatically when
 the script launches in audio mode. Install VLC to use `play`.
@@ -45,7 +45,7 @@ Calling it while recording leaves the current recording running. Calling it
 after stopping starts a new segment and discards the previous segment.
 
 `off` stops capture and retains the segment. `save N` also stops capture, then
-overwrites `out.mp3` (audio) or `out.mp4` (video) in the current directory with
+overwrites `out.mp3` (audio) or `out.mp4` (video) in the script's directory with
 the last N seconds. N must
 be an integer from 1 to 300. If less audio is available, it saves all of it.
 `save` without N saves the entire retained segment (up to 300 seconds).

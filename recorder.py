@@ -20,6 +20,7 @@ RATE = 48_000
 BYTES_PER_FRAME = 2  # Mono signed 16-bit PCM.
 BYTES_PER_SECOND = RATE * BYTES_PER_FRAME
 MAX_SECONDS = 300
+SCRIPT_DIR = Path(__file__).resolve().parent
 
 
 class AudioBuffer:
@@ -203,7 +204,7 @@ class Recorder:
         return "Stopped. Segment retained."
 
     def save(self, seconds=None, output=None):
-        output = Path(output) if output is not None else Path("out.mp4" if self.mode == "video" else "out.mp3")
+        output = Path(output) if output is not None else SCRIPT_DIR / ("out.mp4" if self.mode == "video" else "out.mp3")
         if self.mode == "video":
             return self.video.save(seconds, output)
         if seconds is None:
@@ -236,7 +237,7 @@ class Recorder:
 
     def play(self, seconds=None, output=None):
         with self.lock:
-            output = Path(output) if output is not None else Path("out.mp4" if self.mode == "video" else "out.mp3")
+            output = Path(output) if output is not None else SCRIPT_DIR / ("out.mp4" if self.mode == "video" else "out.mp3")
             message = self.save(seconds, output)
             vlc = shutil.which("vlc")
             if vlc is None:
